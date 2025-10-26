@@ -1,0 +1,12 @@
+{
+  "endpoints": [
+    {
+      "name": "dog",
+      "images": [
+        {
+          "file_name": "dog.png"
+        }
+      ]
+    }
+  ]
+}

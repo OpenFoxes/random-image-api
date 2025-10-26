@@ -11,15 +11,17 @@ app = FastAPI()
 images_dir = "/sources"
 
 
+@app.get("/endpoints")
 @app.get("/endpunkte")
 async def get_endpoints():
     available_endpoints = read_endpoints()
-    return {"message": f"Endpunkte: {available_endpoints}"}
+    return {"message": f"Endpoints: {available_endpoints}"}
 
 
-@app.get("/endpunkte/{endpunkt}")
-async def get_image(endpunkt: str):
-    images = read_endpoint(endpunkt).get("bilder")
+@app.get("/endpoints/{endpoint}")
+@app.get("/endpunkte/{endpoint}")
+async def get_image(endpoint: str):
+    images = read_endpoint(endpoint).get("images")
     if images is None:
         raise HTTPException(status_code=404, detail="No images found")
 
