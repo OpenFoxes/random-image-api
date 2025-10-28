@@ -89,8 +89,10 @@ def is_today_in_general_date_range(image):
     if date_range_object is None:
         return False
     current_date = datetime.datetime.now()
-    date_start = datetime.datetime.strptime(image.get("annualDateRange").get("from"), "%d.%m.")
-    date_end = datetime.datetime.strptime(image.get("annualDateRange").get("to"), "%d.%m.")
+    date_start = datetime.datetime.strptime(image.get("annualDateRange").get("from"), "%d.%m.").replace(year=current_date.year)
+    date_end = datetime.datetime.strptime(image.get("annualDateRange").get("to"), "%d.%m.").replace(year=current_date.year)
+    if date_end < date_start:
+        return date_start <= current_date <= date_end.replace(year=current_date.year+1) or date_start.replace(year=current_date.year-1) == date_end
     return date_start <= current_date <= date_end
 
 
