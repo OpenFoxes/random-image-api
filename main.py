@@ -29,31 +29,31 @@ async def get_image(endpoint: str):
 
     importance_first_images = list(filter((lambda image: image.get("importance") == "first"), possible_images))
     if len(importance_first_images) > 0:
-        return FileResponse(f"{images_dir}/{random.choice(importance_first_images)}")
+        return FileResponse(f"{images_dir}/{random.choice(importance_first_images)["file_name"]}")
 
     specific_date_and_time_range = list(
         filter((lambda image: is_today_in_specific_date_range(image) and is_now_in_time_range(image)), possible_images))
     if len(specific_date_and_time_range) > 0:
-        return FileResponse(f"{images_dir}/{random.choice(specific_date_and_time_range)}")
+        return FileResponse(f"{images_dir}/{random.choice(specific_date_and_time_range)["file_name"]}")
 
     specific_date_range = list(filter((lambda image: is_today_in_specific_date_range(image)), possible_images))
     if len(specific_date_range) > 0:
-        return FileResponse(f"{images_dir}/{random.choice(specific_date_range)}")
+        return FileResponse(f"{images_dir}/{random.choice(specific_date_range)["file_name"]}")
     possible_images = list(filter(lambda image: image.get("dateRange") is None, possible_images))
 
     general_date_and_time_range = list(
         filter((lambda image: is_today_in_general_date_range(image) and is_now_in_time_range(image)), possible_images))
     if len(general_date_and_time_range) > 0:
-        return FileResponse(f"{images_dir}/{random.choice(general_date_and_time_range)}")
+        return FileResponse(f"{images_dir}/{random.choice(general_date_and_time_range)["file_name"]}")
 
     general_date_range = list(filter((lambda image: is_today_in_general_date_range(image)), possible_images))
     if len(general_date_range) > 0:
-        return FileResponse(f"{images_dir}/{random.choice(general_date_range)}")
+        return FileResponse(f"{images_dir}/{random.choice(general_date_range)["file_name"]}")
     possible_images = list(filter(lambda image: image.get("annualDateRange") is None, possible_images))
 
     time_range = list(filter((lambda image: is_now_in_time_range(image)), possible_images))
     if len(time_range) > 0:
-        return FileResponse(f"{images_dir}/{random.choice(time_range)}")
+        return FileResponse(f"{images_dir}/{random.choice(time_range)["file_name"]}")
     possible_images = list(filter(lambda image: image.get("timeRange") is None, possible_images))
 
     if len(possible_images) == 0:
