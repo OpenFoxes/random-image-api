@@ -12,3 +12,13 @@ I have a private project, that includes cute images, that refresh regularly.
 On these refreshed, I want to get random new images to make it more appealing and interesting.
 I also need special seasonal images.
 More on this project can be read [here](docs/full-project-description.md).
+
+## Run
+To run the project, install the following dependencies:
+- fastapi
+- uvicorn
+
+Then run:
+```shell
+uvicorn main:app --reload
+```
