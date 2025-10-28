@@ -5,6 +5,9 @@ This repository contains a simple FastAPI server that selects a random image fro
 The list can be configured with additional customizations.
 It can, for example, select seasonal images in a dedicated time period.
 
+Please mind, that the project was written quick and dirty.
+It is not tested very well at the moment and may contain bugs.
+
 ## Why?
 To explain when you could use this repo, I will explain the project, that I needed it for:
 
